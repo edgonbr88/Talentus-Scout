@@ -88,7 +88,19 @@ git status --ignored -s | grep brag-output
 ---
 
 ## 5. Casos Borde y Validaciones Críticas
-* **Protección de Menores (LOPNNA Art. 65):** Se auditaron todas las escenas del HTML de composición y el guion; el perfil utilizado (*Gabriel Pérez · Cat. 2010 · Deportivo Miranda · Ficha `CCS-2026-demo`*) es 100% ficticio y carece de fotos de menores reales, teléfonos personales, correos o direcciones.
-* **Cumplimiento Normativa FIFA (RETJ):** Tanto los textos del video como las 3 opciones de *copy* en `share-copy.md` posicionan a Talentus Scout exclusivamente como vitrina y directorio digital deportivo (cero promesas de representación o intermediación).
-* **Compatibilidad móvil Instagram/TikTok:** Se forzó perfil `yuv420p` y flag `-movflags +faststart` para reproducción instantánea en iOS/Android, con niveles de audio masterizados (`mean -20.4 dB`, `peak -0.1 dB`) para claridad en altavoces móviles sin distorsión.
-* **Portabilidad del pipeline:** Al devolver `npx hyperframes doctor` error `E401`, el renderizador determinista en `brag-output/work/render.mjs` utiliza únicamente Node.js 22 nativo + Google Chrome local + FFmpeg, garantizando reproducibilidad inmediata sin dependencias de registro privado.
+* **Protección de Menores (LOPNNA Art. 65):** Se auditaron todas las escenas del HTML de composición y el guion; los perfiles utilizados (*Gabriel Pérez · Cat. 2010*, *Mateo Rojas · Cat. 2009* y *Lucas Mendoza · Cat. 2010*) son 100% ficticios y carecen de fotos de menores reales, teléfonos personales, correos o direcciones.
+* **Cumplimiento Normativa FIFA (RETJ):** Tanto los textos de ambos videos como las opciones de *copy* en `share-copy.md` posicionan a Talentus Scout exclusivamente como vitrina y directorio digital deportivo (cero promesas de representación o intermediación).
+* **Compatibilidad móvil Instagram/TikTok:** Se forzó perfil `yuv420p` y flag `-movflags +faststart` para reproducción instantánea en iOS/Android, con niveles de audio masterizados (`mean -20.4 dB / -19.8 dB`, `peak -0.1 dB / -0.6 dB`) para claridad en altavoces móviles sin distorsión.
+* **Portabilidad del pipeline:** Al devolver `npx hyperframes doctor` error `E401`, el renderizador determinista en `work/render.mjs` utiliza únicamente Node.js 22 nativo + Google Chrome local + FFmpeg, garantizando reproducibilidad inmediata sin dependencias de registro privado.
+
+---
+
+## 6. Validación de Variante B — Reel para Scouts, Clubes y Academias (`brag-output-2026-12-01-160421/`)
+
+| Verificación | Resultado Real | Estado |
+| :--- | :--- | :---: |
+| Salida timestamped sin sobrescribir Variante A | `brag-output-2026-12-01-160421/brag.mp4` + `brag.jpg` (ambos `brag-output*` ignorados en Git) | **PASS** |
+| Metadatos video `ffprobe` | `h264`, `yuv420p`, `1080×1920`, `30 fps`, `22.133 s` (`663 frames`), `4.75 MB` | **PASS** |
+| Metadatos y volumen audio | `aac` `48000 Hz` estéreo (`Vol. 11`, 114.84 BPM + 9 SFX), `mean -19.8 dB`, `peak -0.6 dB` | **PASS** |
+| Zonas seguras IG Reels y coherencia UI | Inspección visual de 5 stills safe-zone + fotogramas finales del `.mp4`; filtros tácticos coherentes (`Pie: Zurdo`), cero solapamientos | **PASS** |
+| Guion y *copy* versionados | `marketing/reels/TS-87-reel-scouts-clubes/brag-plan.md` y `share-copy.md` | **PASS** |
