@@ -37,3 +37,15 @@ scratch/
 .neon
 *.pdf
 usdt_qr.jpeg
+
+# Salidas binarias y temporales de /brag y /brag-slim
+brag-output/
+brag-output-*/
+brag-output*/**/*.mp4
+brag-output*/**/*.webm
+brag-output*/**/*.mov
+brag-output*/**/*.wav
+brag-output*/work/
+brag-output*/composition/
+brag-output*/frames/
+
