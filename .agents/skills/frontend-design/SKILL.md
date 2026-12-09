@@ -80,6 +80,12 @@ Al crear o modificar cards, barras de acciones, headers o modales en Talentus Sc
    * Colocar acciones contextuales adicionales (p. ej. `Ver Jugadas`, `Invitar a activar plan`, `Descargar MP4`) como botones de ancho completo (`width: 100%`) en filas dedicadas para mantener equilibrio visual y cero deformación de texto.
 5. **Pills y botones sin saltos verticales rotos:** Los badges y botones deben usar `display: inline-flex` / `flex`, `align-items: center`, `justify-content: center`, `white-space: nowrap`, `min-width: 0` y `box-sizing: border-box` (con `overflow: hidden; text-overflow: ellipsis;` cuando el espacio sea acotado) para que jamás se colapsen en columnas angostas de 3 o 4 líneas.
 6. **Modales y barras de herramientas:** Todo `.modal-footer` o barra con 2+ acciones debe incluir `flex-wrap: wrap; gap: 10px;` en desktop y apilarse a `width: 100%` en móvil (`<= 640px`).
+7. **Modales con altura acotada, header/footer fijos y scroll interno (OBLIGATORIO):** Ningún modal puede exceder el alto del viewport ni ocultar sus botones de acción ni hacer scroll sobre el fondo detrás del modal:
+   * El backdrop debe declarar `position: fixed; inset: 0; overflow: hidden; overscroll-behavior: contain;`.
+   * La tarjeta del modal debe declarar `display: flex; flex-direction: column; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: hidden;`.
+   * Header y footer del modal deben ser fijos (`flex-shrink: 0;`), garantizando que el botón de cierre (`✕`) y los CTAs principales permanezcan **siempre visibles** incluso en pantallas de baja altura (laptops 768px o móviles).
+   * El cuerpo del modal (`.modal-body`) debe concentrar el scroll interno: `flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;`.
+   * Bloquear el scroll del `body` (`document.body.style.overflow = 'hidden'`, SSR-safe con `isPlatformBrowser`) mientras el modal esté abierto y restaurarlo siempre al cerrar y en `ngOnDestroy()`, además de soportar cierre con la tecla `Escape`.
 
 ---
 
