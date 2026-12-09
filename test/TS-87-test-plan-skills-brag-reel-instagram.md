@@ -104,3 +104,16 @@ git status --ignored -s | grep brag-output
 | Metadatos y volumen audio | `aac` `48000 Hz` estéreo (`Vol. 11`, 114.84 BPM + 9 SFX), `mean -19.8 dB`, `peak -0.6 dB` | **PASS** |
 | Zonas seguras IG Reels y coherencia UI | Inspección visual de 5 stills safe-zone + fotogramas finales del `.mp4`; filtros tácticos coherentes (`Pie: Zurdo`), cero solapamientos | **PASS** |
 | Guion y *copy* versionados | `marketing/reels/TS-87-reel-scouts-clubes/brag-plan.md` y `share-copy.md` | **PASS** |
+
+---
+
+## 7. Validación de Variante C — Reel Flujo de Pago y Activación Plan Pro (`brag-output-2026-12-09-100950/`)
+
+| Verificación | Resultado Real | Estado |
+| :--- | :--- | :---: |
+| Salida timestamped sin sobrescribir A ni B | `brag-output-2026-12-09-100950/brag.mp4` + `brag.jpg` (los 3 `brag-output*` ignorados en Git) | **PASS** |
+| Metadatos video `ffprobe` | `h264`, `yuv420p`, `1080×1920`, `30 fps`, `22.000 s` (`660 frames` exactos), `3.54 MB` | **PASS** |
+| Metadatos y volumen audio | `aac` `48000 Hz` estéreo (`Vol. 1`, 120.19 BPM + 11 SFX), `mean -21.5 dB`, `peak -0.1 dB` | **PASS** |
+| Fidelidad UI y seguridad financiera | Fiel a `tutor-dashboard.component.html` (`⚡ Activar Plan Pro`) y `checkout-page.component.html` (VexPay Automático, Pago Móvil BCV, Binance Pay, Zelle, Plan Mensual `$5` / Anual `$50`, convenios y confirmación `APPROVED`); cero cuentas/referencias reales | **PASS** |
+| Zonas seguras IG Reels | Inspección visual de 5 stills safe-zone + fotogramas finales del `.mp4`; cero solapamientos | **PASS** |
+| Guion y *copy* versionados | `marketing/reels/TS-87-reel-plan-pro-pagos/brag-plan.md` y `share-copy.md` | **PASS** |
