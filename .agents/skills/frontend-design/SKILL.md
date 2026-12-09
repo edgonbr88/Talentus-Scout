@@ -66,6 +66,23 @@ When writing the code, be careful of structuring your CSS selector specificities
 
 ---
 
+## Reglas Estrictas de Contención, Layouts de Cards y Botones (Prevención de Overflow)
+
+Al crear o modificar cards, barras de acciones, headers o modales en Talentus Scout, **siempre** se deben cumplir estas reglas de layout para evitar desbordamientos horizontales y botones aplastados o fuera de su contenedor:
+
+1. **Inspeccionar el CSS del contenedor padre ANTES de insertar elementos:** Nunca agregues nuevos botones, badges o filtros dentro de un contenedor existente (`.card-actions`, `.modal-footer`, `.card-header`, etc.) sin leer primero sus reglas CSS (`display`, `flex-direction`, `flex-wrap`, `grid-template-columns`, ancho mínimo de la card).
+2. **Separar metadatos/badges de botones de acción:** Los indicadores de estado (`Plan Activo`, `Sin Pago`, `Legal Pendiente`, `Privado`) son **metadatos**, nunca botones. Deben vivir en su propia fila dedicada (`.admin-status-row` o cabecera de metadatos) con `display: flex; flex-wrap: wrap; gap: 6px;`, jamás mezclados dentro de la fila horizontal de botones de acción.
+3. **Contención obligatoria en cards:** Toda card en una grilla (`minmax(280px, 1fr)` o similar) debe declarar `min-width: 0; overflow: hidden; box-sizing: border-box;` para garantizar que ningún hijo pueda desbordar el borde de la tarjeta.
+4. **Jerarquía de botones en cards (máximo 2 botones por fila):**
+   * En cards de ~290–340 px de ancho, **nunca** colocar 3 o más botones en una misma fila horizontal sin wrap.
+   * Estructurar `.card-actions` en columna (`display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0;`) con un divisor sutil superior.
+   * Agrupar las 2 acciones principales lado a lado con `display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;` (colapsando a `1fr` en pantallas `<= 360px`).
+   * Colocar acciones contextuales adicionales (p. ej. `Ver Jugadas`, `Invitar a activar plan`, `Descargar MP4`) como botones de ancho completo (`width: 100%`) en filas dedicadas para mantener equilibrio visual y cero deformación de texto.
+5. **Pills y botones sin saltos verticales rotos:** Los badges y botones deben usar `display: inline-flex` / `flex`, `align-items: center`, `justify-content: center`, `white-space: nowrap`, `min-width: 0` y `box-sizing: border-box` (con `overflow: hidden; text-overflow: ellipsis;` cuando el espacio sea acotado) para que jamás se colapsen en columnas angostas de 3 o 4 líneas.
+6. **Modales y barras de herramientas:** Todo `.modal-footer` o barra con 2+ acciones debe incluir `flex-wrap: wrap; gap: 10px;` en desktop y apilarse a `width: 100%` en móvil (`<= 640px`).
+
+---
+
 ## Restraint and self-critique
 
 Spend your boldness in one place. Let one element be the memorable thing, keep everything around it quiet and disciplined, and cut any decoration that does not serve the brief. Build to a quality floor without announcing it: responsive down to mobile, visible keyboard focus, reduced motion respected, visually accessible, harmonious color palettes. Critique your own work as you build, taking screenshots to review if your environment supports it — a picture is worth 1000 tokens. Consider Chanel's advice: before leaving the house, take a look in the mirror and remove one accessory. Human creatives have memory and always try to do something new, so if you have a space to quickly jot down notes about what you've tried, it can help you in future passes.
