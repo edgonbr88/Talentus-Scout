@@ -68,6 +68,7 @@ graph TD
     * `@Builder` para habilitar el patrón Builder idiomático.
     * `@Builder.Default` en campos que declaran valores por defecto (ej. `gender = "MALE"`, `isPublic = true`, `status = VideoStatus.PENDING_UPLOAD`).
     * **Prohibición de constructores manuales extensos:** No codificar constructores manuales con listas largas de parámetros; instanciar objetos en servicios, controladores y pruebas usando el Builder (`Entity.builder()...build()`).
+  * **Uso Obligatorio de Imports (Prohibición de FQNs inline):** Queda estrictamente prohibido invocar o declarar clases usando nombres completamente calificados (*Fully Qualified Names*, ej. `jakarta.persistence.criteria.Join`, `org.springframework.data.jpa.domain.Specification`, `java.util.ArrayList`) dentro del cuerpo de los métodos o firmas. Todas las clases deben declararse mediante sentencias `import` explícitas al inicio del archivo (salvo colisión real e inevitable de nombres simples en la misma clase).
   * Use proper Jakarta validation (`@NotBlank`, `@NotNull`, `@Pattern`, `@Positive`).
   * Flyway migrations must be placed in `src/main/resources/db/migration/V...__name.sql`.
 * **Frontend (Angular 18+ Standalone & UI Design):**
