@@ -138,8 +138,9 @@ El `trello_planner` **DEBE** leer y cruzar la información de la tarjeta con los
 * **Entrada:** Lee el archivo generado en `plans/<TS-ID>-plan.md`.
 * **Acción:** Ejecuta el checklist paso a paso, escribe el código, corre las pruebas y valida la compilación.
   * **Directiva Obligatoria de Base de Datos (Migraciones y Neon):** Queda terminantemente **PROHIBIDO ejecutar migraciones directamente en la base de datos productiva de NEON**. Todas las migraciones DDL/dbmate deben ejecutarse y validarse exclusivamente en el entorno de desarrollo local (PostgreSQL local).
-  * **Directiva Obligatoria de Backend (Spring Boot 3 / Lombok):** En todas las entidades JPA, DTOs y modelos Java, el agente **DEBE** aplicar Project Lombok (`@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor`, `@Builder`, `@Builder.Default`). Está prohibido escribir constructores manuales extensos o métodos accesores/mutadores redundantes; la instanciación de objetos en servicios, controladores y pruebas debe realizarse mediante el patrón Builder (`Entity.builder()...build()`).
-  * **Directiva Obligatoria de Frontend (Angular 18+ / UI):** Al construir componentes de Frontend, vistas o interfaces, el agente **DEBE** activar y aplicar estrictamente las directrices de diseño de [fe-desing.md](file:///home/edgar/Talentus%20Scout/fe-desing.md) (skill `frontend-design`). Debe huir de templates genéricos y clichés de IA (evitar el kit SaaS de tarjetas redondeadas idénticas con sombra suave, acentos aislados de una palabra, fondos crema-terracota no autorizados), aplicando diseño intencional y contemporáneo adaptado al fútbol juvenil de Talentus Scout (Bento Grid, accesibilidad, copywriting humano y tokens deliberados).
+  * **Directiva Obligatoria de Backend (Spring Boot 3 / Lombok e Imports Limpios):** En todas las entidades JPA, DTOs y modelos Java, el agente **DEBE** aplicar Project Lombok (`@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor`, `@Builder`, `@Builder.Default`). Está prohibido escribir constructores manuales extensos o métodos accesores/mutadores redundantes; la instanciación de objetos en servicios, controladores y pruebas debe realizarse mediante el patrón Builder (`Entity.builder()...build()`). Además, queda **estrictamente prohibido referenciar clases con nombres completamente calificados (FQN) inline** (ej. `jakarta.persistence.criteria.Join`, `org.springframework.data.jpa.domain.Specification`, `java.util.ArrayList`) en el cuerpo de clases o métodos; **siempre** se deben usar sentencias `import` explícitas en la cabecera del archivo (salvo colisión inevitable de nombres simples en la misma clase).
+  * **Directiva Obligatoria de Frontend (Angular 18+ / UI):** Al construir componentes de Frontend, vistas o interfaces, el agente **DEBE** activar y aplicar estrictamente las directrices de diseño de [fe-desing.md](file:///home/edgar/Talentus%20Scout/fe-desing.md) (skill `frontend-design`). Debe huir de templates genéricos y clichés de IA (evitar el kit SaaS de tarjetas redondeadas idénticas con sombra suave, acentos aislados de una palabra, fondos crema-terracota no autorizados), aplicando diseño intencional y contemporáneo adaptado al ecosistema multideporte juvenil de Talentus Scout (Bento Grid, accesibilidad, copywriting humano y tokens deliberados).
+  * **Auditoría Visual y Pulido Anti-IA (`unslop` — Complemento de `frontend-design`):** Como complemento directo de `frontend-design` (sin reemplazar [fe-desing.md](file:///home/edgar/Talentus%20Scout/fe-desing.md)), el workspace integra la skill **`unslop`** en [.agents/skills/unslop/SKILL.md](file:///home/edgar/Talentus%20Scout/.agents/skills/unslop/SKILL.md) (creada por Damir Sokolovsky [`@heydamir`](https://x.com/heydamir), repositorio oficial [`heydamir/unslop`](https://github.com/heydamir/unslop), licencia **CC BY 4.0**). Al auditar pantallas existentes o realizar pasadas de pulido *redline* anti-IA, el agente **DEBE** cruzar el código y las capturas renderizadas contra `.agents/skills/unslop/references/signs.md` y aplicar el pulido ordenado por capas (espaciado en grilla de 4px, color/superficies sin glows ni gradientes de texto, iconografía consistente sin emojis, *copywriting* directo, tipografía con `tabular-nums`, layout con jerarquía real, detalles, visuales y movimiento sobrio), respetando siempre la identidad de marca de Talentus Scout, el soporte de Modo Claro/Oscuro y las restricciones legales LOPNNA Art. 65 y FIFA RETJ.
   * **Directiva Obligatoria de Separación de Plantillas Frontend (HTML y TS):** En todos los componentes de Angular 18+, el agente **DEBE** separar obligatoriamente la plantilla HTML en su respectivo archivo `.component.html` y vincularla en el componente TypeScript mediante `templateUrl: './<nombre>.component.html'`. Queda terminantemente prohibido utilizar plantillas inline (`template: \`...\``) dentro del archivo `.component.ts`, garantizando mantenibilidad, modularidad y orden en el código fuente.
   * **Directiva Obligatoria de Documentación de Pruebas (`test/`):** Al finalizar la codificación y antes de mover la tarjeta a testing, el agente **DEBE** redactar un documento de Plan de Pruebas en la carpeta `test/` ubicada en la raíz del proyecto (`test/<TS-ID>-test-plan-<slug-tarea>.md`). Este documento debe recopilar de forma estructurada:
     1. Alcance de las pruebas (entidades, DTOs, endpoints y componentes impactados).
@@ -161,5 +162,31 @@ El `trello_planner` **DEBE** leer y cruzar la información de la tarjeta con los
          `git commit -m "docs(TS-XX): plan y pruebas para <TS-ID>" && git push origin main`.
        * La actualización de los punteros de submódulos en `main` del orquestador se sincroniza directamente sobre `main` una vez que el usuario apruebe y fusione los PRs de los submódulos.
 * **Salida:** Cuando todos los Criterios de Aceptación están cumplidos, las pruebas pasan, el archivo en `test/` está generado y el Pull Request está abierto, mueve la tarjeta en Trello de `in development` a `in testing` y deja un comentario en la tarjeta con el resumen de la implementación, enlace/referencia al plan de pruebas y enlaces a los PRs creados.
+
+---
+
+## 5. Agente: `remediate_vulns`
+
+### 5.1. Responsabilidad
+El **`remediate_vulns`** remedia vulnerabilidades de seguridad de dependencias en los submódulos de Talentus Scout leyendo directamente las alertas abiertas de **GitHub Dependabot**, aplicando correcciones sobre una rama creada desde `main`, validando compilación/tests y abriendo un Pull Request hacia `main` por cada repositorio afectado.
+
+* **Skill canónica (Antigravity):** [.agents/skills/remediate-vulns/SKILL.md](file:///home/edgar/Talentus%20Scout/.agents/skills/remediate-vulns/SKILL.md)
+* **Agente equivalente (Claude Code):** [.claude/agents/remediate-vulns.md](file:///home/edgar/Talentus%20Scout/.claude/agents/remediate-vulns.md)
+* **Script de consulta Dependabot:** [.agents/skills/remediate-vulns/scripts/fetch_dependabot_alerts.py](file:///home/edgar/Talentus%20Scout/.agents/skills/remediate-vulns/scripts/fetch_dependabot_alerts.py)
+
+### 5.2. Fuentes de Dependabot y Repositorios
+* **Backend (`talentus-scout-be` — Maven / Spring Boot / Java 21):** `https://github.com/edgonbr88/talentus-scout-be/security/dependabot`
+* **Frontend (`talentus-scout-fe` — Angular 18+ SSR / npm / Node 22):** `https://github.com/edgonbr88/talentus-scout-fe/security/dependabot`
+* **Autenticación:** Exclusivamente vía GitHub CLI (`gh auth status`), sin tokens hardcodeados.
+
+### 5.3. Directivas Obligatorias
+* **Rama base y destino:** Crear rama (`fix/security-vulns-remediation` o `fix/security-vulns-YYYYMMDD`) a partir de `main` y abrir PR hacia `main` con `gh pr create --base main`. **Nunca hacer merge automático.**
+* **Protección de trabajo en curso:** Verificar `git status --porcelain` antes de cambiar a `main`; si hay cambios sin commitear en otra rama, detenerse y avisar al usuario.
+* **Validación previa al commit:**
+  * Backend: `./mvnw dependency:tree`, `./mvnw clean test` y `./mvnw clean package -DskipTests`.
+  * Frontend: `npm ci --prefer-offline`, `npm audit --audit-level=high`, `npm run build -- --configuration=production` y `npm test`.
+* **Política de Submódulos:** Operar exclusivamente dentro de `talentus-scout-be` y `talentus-scout-fe`. **NUNCA** crear ramas `fix/...` ni PRs en el repositorio orquestador raíz (`Talentus-Scout`), ni tocar `talentus-scout-migrations` ni Neon DB.
+* **Upgrades mayores (ej. Angular 18 EOL → 19/20):** No ejecutar migraciones mayores de framework automáticamente; documentar esas alertas en el PR como pendientes de migración mayor planificada salvo aprobación explícita del usuario.
+
 
 

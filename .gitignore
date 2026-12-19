@@ -49,3 +49,9 @@ brag-output*/work/
 brag-output*/composition/
 brag-output*/frames/
 
+# Capturas y artefactos temporales de auditoría unslop
+/unslop-audit-captures/
+/unslop/
+/unslop-story/
+
+
